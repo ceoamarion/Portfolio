@@ -1,0 +1,57 @@
+{
+  "disclosure": "Recorded execution on generated synthetic color footage. Scene detection is the original Python stage; the vertical crop is a CPU FFmpeg helper demonstration. No AI, transcription, tracking or full render-stage success is claimed.",
+  "recorded_at_utc": "2026-12-07T15:47:33Z",
+  "source_commit": "2680b97345ec685634e8b165ab855547b280faf7",
+  "source_sha256": "cdd850a8c31b4f2f9b3249bbbc28d6d2bc04235f668c8b8cd2e7c53992101b33",
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source_metadata": {
+    "width": 640,
+    "height": 360,
+    "fps": 24.0,
+    "duration": 6.0,
+    "vcodec": "h264",
+    "has_audio": false,
+    "acodec": null,
+    "rotation": 0
+  },
+  "output_metadata": {
+    "width": 270,
+    "height": 480,
+    "fps": 24.0,
+    "duration": 6.0,
+    "vcodec": "h264",
+    "has_audio": false,
+    "acodec": null,
+    "rotation": 0
+  },
+  "scene_detection_seconds": 0.5379,
+  "scenes": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 2.0,
+      "shot": 0,
+      "hard_cut": false,
+      "keyframe": "keyframes/kf_0000.jpg",
+      "keyframe_t": 1.0
+    },
+    {
+      "id": 1,
+      "start": 2.0,
+      "end": 4.0,
+      "shot": 1,
+      "hard_cut": true,
+      "keyframe": "keyframes/kf_0001.jpg",
+      "keyframe_t": 3.0
+    },
+    {
+      "id": 2,
+      "start": 4.0,
+      "end": 6.0,
+      "shot": 2,
+      "hard_cut": true,
+      "keyframe": "keyframes/kf_0002.jpg",
+      "keyframe_t": 5.0
+    }
+  ]
+}

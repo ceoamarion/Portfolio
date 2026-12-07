@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
+    { name: 'Software Engineering', href: `${import.meta.env.BASE_URL}engineering/` },
     { name: 'About', href: '#about' },
     { name: 'Expertise', href: '#expertise' },
     { name: 'Work', href: '#work' },
@@ -28,7 +29,7 @@ export default function Navigation() {
                 </a>
 
                 {/* Desktop */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden xl:flex items-center gap-6">
                     {NAV_LINKS.map(link => (
                         <a
                             key={link.name}
@@ -48,7 +49,9 @@ export default function Navigation() {
 
                 {/* Mobile Toggle */}
                 <button
-                    className="md:hidden text-gray-300 hover:text-white transition-transform active:scale-95"
+                    className="xl:hidden text-gray-300 hover:text-white transition-transform active:scale-95"
+                    aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+                    aria-expanded={isOpen}
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -58,7 +61,7 @@ export default function Navigation() {
 
             {/* Mobile Menu */}
             {isOpen && (
-                <div className="absolute top-full left-0 w-full bg-dark-800/95 backdrop-blur-xl border-b border-white/10 shadow-2xl md:hidden">
+                <div className="absolute top-full left-0 w-full bg-dark-800/95 backdrop-blur-xl border-b border-white/10 shadow-2xl xl:hidden">
                     <div className="flex flex-col p-8 gap-6">
                         {NAV_LINKS.map(link => (
                             <a
