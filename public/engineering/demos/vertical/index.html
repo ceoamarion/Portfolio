@@ -1,7 +1,242 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore genuine CPU scene-detection results and the architecture of Vertical AI Editor."><title>Vertical AI Editor · Pipeline explorer</title><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><span class="brand">V / Vertical AI Editor</span><span class="tag">Engineering demonstration</span></header><main id="main"><section class="intro"><p class="eyebrow">PYTHON · VIDEO AUTOMATION · PIPELINE ARCHITECTURE</p><h1>From footage<br>to a structured edit.</h1><p class="lead">Inspect the stages behind an AI-assisted vertical video editor. Explore real scene-detection results and experiment with a local editing plan.</p><p class="disclosure"><strong>Recorded results, synthetic footage.</strong> This demo uses generated color clips. Scene detection was genuinely run with the original Python stage. AI analysis, transcription, tracking and full-pipeline rendering have not been executed here.</p></section>
-<section aria-labelledby="sample-title"><div class="section-head"><h2 id="sample-title">01 / Inspect the sample</h2><span>6 seconds · no audio · no personal data</span></div><div class="videos"><figure><video id="source" controls preload="metadata" aria-label="Synthetic landscape source footage"><source src="source.mp4" type="video/mp4"></video><figcaption>Source · 640 × 360 · generated red, blue and yellow scenes</figcaption></figure><figure><video controls preload="metadata" aria-label="Recorded CPU vertical crop"><source src="vertical.mp4" type="video/mp4"></video><figcaption>Recorded CPU crop · 270 × 480 · FFmpeg helper demonstration, not AI rendering</figcaption></figure></div></section>
-<section aria-labelledby="timeline-title"><div class="section-head"><h2 id="timeline-title">02 / Explore the detected scenes</h2><span id="measurement">Loading recorded evidence…</span></div><p>Choose a scene to seek the source video. Deselect scenes to change the local plan. This does not render a new video.</p><div id="timeline" class="timeline"></div><div class="plan"><p id="plan-status" role="status"></p><button id="reset" type="button">Reset plan</button><button id="download" type="button">Download local plan JSON</button></div><p id="error" role="alert"></p></section>
-<section aria-labelledby="pipeline-title"><div class="section-head"><h2 id="pipeline-title">03 / Understand the pipeline</h2><span>Source-backed architecture</span></div><div class="architecture" aria-label="Pipeline architecture">Browser UI → FastAPI → bounded worker queue → Python stages → JSON artifacts + media</div><div id="stages" class="stages"></div><article class="stage-detail" id="detail" aria-live="polite"></article></section>
-<section class="evidence"><h2>Evidence & boundaries</h2><p>The original local application has disk-backed projects, a job queue, Gemini and Ollama clients, CPU/GPU encoding selection, editable plans and iterative quality-control code. This static reviewer demo never connects to those services or accesses the original application's files.</p><p><a href="evidence.json">View machine-readable execution evidence</a> · <a href="CASE_STUDY.md">Read technical case study</a></p><p>No credentials, uploads, paid calls or personal footage are required. Changes reset on refresh. Recorded timing is one local run, not a benchmark or production performance claim.</p></section></main><footer>Amarion Anderson · Independent software engineering project</footer><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical AI Editor — Original UI Demo</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reviewer.css">
+</head>
+<body>
+<div class="reviewer-banner"><b>Original editor · isolated browser demonstration</b> — Recorded synthetic media and real scene detection; manual editing runs locally. AI, GPU, uploads and new rendering are unavailable. Saved edits stay in this browser. <button id="demoReset">Reset demo</button> <a href="evidence.json">Evidence</a></div>
+<header class="topbar">
+  <div class="brand"><span class="logo">▮</span> Vertical <b>AI</b> Editor</div>
+  <div class="proj-picker">
+    <select id="projectSelect" title="Projects"></select>
+    <button id="renameBtn" class="ghost" title="Rename project">✎</button>
+    <button id="deleteBtn" class="ghost danger" title="Delete project">🗑</button>
+  </div>
+  <button id="newBtn" class="primary">＋ New video</button>
+  <div class="queue-wrap">
+    <button id="queueBtn" class="ghost queue-btn hidden"></button>
+    <div id="queuePanel" class="queue-panel hidden"></div>
+  </div>
+  <div id="sysPills" class="pills"></div>
+</header>
+<div id="healthBar" class="health-bar hidden"></div>
+
+<section id="empty" class="empty hidden">
+  <div class="drop big" id="bigDrop">
+    <div class="drop-icon">⬆</div>
+    <h2>Drop raw footage here</h2>
+    <p>MP4, MOV, MKV, WEBM… Cuts and renders on your GPU; Gemini reviews takes and designs the polish.</p>
+    <button class="primary" id="bigPick">Choose file</button>
+  </div>
+</section>
+
+<main id="workspace" class="hidden">
+  <section class="pipeline" id="pipeline"></section>
+
+  <section class="stage-area">
+    <div class="viewer card">
+      <div class="card-head">
+        <span>Source <small id="srcInfo" class="muted"></small></span>
+        <label class="toggle"><input type="checkbox" id="showCrop" checked> crop box</label>
+      </div>
+      <div class="src-wrap" id="srcWrap">
+        <video id="srcVideo" controls preload="auto" playsinline></video>
+        <div id="cropBox" class="crop-box hidden"></div>
+      </div>
+      <div class="now-card" id="nowCard"></div>
+    </div>
+
+    <div class="preview card">
+      <div class="card-head">
+        <div class="seg-tabs" id="previewTabs">
+          <button data-mode="live" class="on">Manual live edit</button>
+          <button data-mode="rendered">Recorded CPU crop</button>
+        </div>
+        <span id="previewTime" class="muted mono">0:00.0</span>
+      </div>
+      <div class="phone">
+        <canvas id="previewCanvas" width="540" height="960"></canvas>
+        <video id="outVideo" class="hidden" controls playsinline></video>
+        <video id="pvVideo" class="offscreen" muted playsinline preload="auto"></video>
+        <div id="previewEmpty" class="phone-empty">Local manual-plan preview</div>
+      </div>
+      <div class="pv-controls" id="pvControls">
+        <button id="pvPlay" class="round">▶</button>
+        <input type="range" id="pvScrub" min="0" max="1" step="0.01" value="0">
+        <label class="toggle"><input type="checkbox" id="pvSound" checked> 🔊</label>
+        <label class="toggle" title="Show where TikTok / Reels / Shorts put their own buttons and captions"><input type="checkbox" id="pvSafe"> ▢ Safe zones</label>
+      </div>
+      <div class="out-strip" id="outStrip"></div>
+      <div class="render-actions" id="renderActions"></div>
+    </div>
+
+    <aside class="inspector card">
+      <nav class="tabs" id="tabs">
+        <button data-tab="overview" class="on">Overview</button>
+        <button data-tab="scenes">Scenes</button>
+        <button data-tab="script">Script</button>
+        <button data-tab="plan">Edit</button>
+        <button data-tab="polish">Polish</button>
+        <button data-tab="audio">Audio</button>
+        <button data-tab="captions">Captions</button>
+        <button data-tab="settings">Settings</button>
+        <button data-tab="log">Log</button>
+      </nav>
+      <div class="tab-body" id="tabBody"></div>
+    </aside>
+  </section>
+
+  <section class="timeline card">
+    <div class="tl-toolbar">
+      <div class="seg-tabs" id="tlView">
+        <button data-v="edit" class="on" title="Your manual edit, in playback order">Edited video</button>
+        <button data-v="raw" title="Your original footage with the AI's annotations">Raw footage</button>
+      </div>
+      <div class="tl-tools hidden" id="rawTools">
+        <button id="tlPlay" class="round small">▶</button>
+        <span class="mono" id="tlTime">0:00.0</span>
+        <span class="muted">Recorded boundaries; AI annotation not executed</span>
+        <div class="spacer"></div>
+        <button class="ghost" id="addSegBtn" title="Add a 3s segment at the playhead">＋ segment at playhead</button>
+        <label class="muted">zoom <input type="range" id="tlZoom" min="2" max="200" value="12"></label>
+      </div>
+      <div class="tl-tools" id="editTools">
+        <button id="etPlay" class="round small" title="Play / pause the edit (Space)">▶</button>
+        <span class="mono" id="etTime">0:00.0</span>
+        <button class="ghost" id="etSplit" title="Split the clip under the playhead (S)">✂ Split</button>
+        <button class="ghost" id="etDelete" title="Remove the selected clip from the video (Delete)">🗑 Remove clip</button>
+        <button class="ghost" id="etUndo" title="Undo the last timeline change (Ctrl+Z)">↶ Undo</button>
+        <span class="muted et-hint">Drag clip edges to trim · drag a clip to reorder · drag b-roll, text and sounds to move them</span>
+        <div class="spacer"></div>
+        <span class="save-state" id="saveState"></span>
+        <button id="etSave" title="Save your edits to the project (Ctrl+S)">💾 Save</button>
+        <button id="etSaveRender" class="primary" title="Save and render the final video with your edits">🎬 Save &amp; render</button>
+        <label class="muted">zoom <input type="range" id="etZoom" min="5" max="300" value="30"></label>
+      </div>
+    </div>
+    <div class="tl-body etl" id="editTl">
+      <div class="tl-labels">
+        <div class="lbl eruler-l"></div>
+        <div class="lbl evideo-l">Video</div>
+        <div class="lbl ebroll-l">B-roll</div>
+        <div class="lbl etext-l">Text</div>
+        <div class="lbl ecap-l">Captions</div>
+        <div class="lbl eaudio-l">Audio</div>
+      </div>
+      <div class="tl-scroll" id="etScroll">
+        <div class="tl-inner" id="etInner">
+          <div class="lane eruler" id="etRuler"></div>
+          <div class="lane evideo" id="etVideo"></div>
+          <div class="lane ebroll" id="etBroll"></div>
+          <div class="lane etext" id="etText"></div>
+          <div class="lane ecap" id="etCap"></div>
+          <div class="lane eaudio" id="etAudio"></div>
+          <div class="playhead ph-big" id="etPlayhead"><span class="ph-head" title="Drag to scrub"></span><span class="ph-time" id="etPhTime">0:00.0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-body hidden" id="rawTl">
+      <div class="tl-labels">
+        <div class="lbl ruler-l"></div>
+        <div class="lbl film-l">Filmstrip</div>
+        <div class="lbl scenes-l">Scenes</div>
+        <div class="lbl chap-l">Chapters</div>
+        <div class="lbl speech-l">Speech</div>
+        <div class="lbl takes-l" title="Gemini's review of every take: green = clean delivery, red = flagged (looking away, stumble, restart…)">Takes (unexecuted)</div>
+        <div class="lbl audio-l">Audio</div>
+        <div class="lbl edit-l">Edit</div>
+        <div class="lbl track-l">Reframe</div>
+      </div>
+      <div class="tl-scroll" id="tlScroll">
+        <div class="tl-inner" id="tlInner">
+          <div class="lane ruler" id="laneRuler"></div>
+          <div class="lane film" id="laneFilm"></div>
+          <div class="lane scenes" id="laneScenes"></div>
+          <div class="lane chap" id="laneChap"></div>
+          <div class="lane speech" id="laneSpeech"></div>
+          <div class="lane takes" id="laneTakes"></div>
+          <div class="lane audio" id="laneAudio"><canvas id="audioCanvas"></canvas></div>
+          <div class="lane edit" id="laneEdit"></div>
+          <div class="lane track" id="laneTrack"><canvas id="trackCanvas"></canvas></div>
+          <div class="playhead ph-big raw" id="playhead"><span class="ph-head" title="Drag to scrub"></span><span class="ph-time" id="rawPhTime">0:00.0</span></div>
+          <div class="playhead pv" id="pvPlayhead"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="uploadModal">
+  <div class="modal-card">
+    <h3>New vertical videos <small class="muted" style="font-weight:400">— up to 20 in the queue; they're edited one after another</small></h3>
+    <div class="drop" id="drop">
+      <div class="drop-icon">⬆</div>
+      <div id="dropText">Drop videos or <u>browse</u> (you can pick several)</div>
+      <input type="file" id="fileInput" accept="video/*,.mkv,.mts,.m2ts" multiple hidden>
+    </div>
+    <div id="upFiles" class="up-files"></div>
+    <div class="form-grid">
+      <label>Target length (s)<input type="number" id="upTarget" min="5" max="600" value="45"></label>
+      <label>Caption style<select id="upStyle">
+        <option value="bold_pop">Bold pop</option><option value="clean_box">Clean box</option>
+        <option value="neon">Neon</option><option value="minimal">Minimal</option></select></label>
+      <label>Framing<select id="upLayout">
+        <option value="track">Auto-track subject</option><option value="center">Center crop</option>
+        <option value="fit_blur">Fit + blurred background</option></select></label>
+      <label>Language<input id="upLang" placeholder="auto"></label>
+      <div class="full support-box">
+        <div class="sb-head"><b>Supporting video</b> <span class="muted">(optional): e.g. a separate recording of your hooks and CTAs. The AI can use takes from it in every video of this batch.</span></div>
+        <div id="upSupport" class="sb-list"></div>
+        <label class="btn-like">⬆ Upload a supporting video<input type="file" id="upSupportFile" accept="video/*,.mov,.mkv,.mts,.m2ts" hidden></label>
+        <span class="muted" id="upSupportProg"></span>
+      </div>
+      <label class="full">Background music<select id="upMusic"><option value="">None</option></select>
+        <span class="hint">Add tracks in the <b>Audio</b> tab (your sound library). Applies to every video in this batch.</span></label>
+      <div class="full ref-box">
+        <div class="ref-head">🎬 Reference video <span class="muted">(optional): the AI watches it and edits in the same style</span></div>
+        <div class="ref-row">
+          <textarea id="upRefUrl" rows="2" placeholder="Paste a link: YouTube, TikTok, Instagram, … (up to 5 of one creator's videos, one per line, for a creator teardown)"></textarea>
+          <span class="muted">or</span>
+          <button type="button" class="ghost" id="upRefPick">📎 Upload a file</button>
+          <input type="file" id="upRefFile" accept="video/*,.mkv,.mts,.m2ts" hidden>
+        </div>
+        <div id="upRefChosen" class="ref-file hidden"></div>
+        <input id="upRefNotes" placeholder="What to copy from it, e.g. the fast cuts and the caption style (optional)">
+        <span class="hint">Its style (pacing, cuts, zooms, captions, on-screen text, b-roll, sound) guides the edit, not its content or length. Applies to every video in this batch.</span>
+      </div>
+      <div class="full mode-switch" id="upMode">
+        <button type="button" data-mode="prompt" class="on">✍️ Prompt</button>
+        <button type="button" data-mode="script">📜 Script</button>
+        <button type="button" data-mode="brief">📋 Video brief</button>
+      </div>
+      <label class="full hidden" id="upBriefWrap">Video brief: paste the whole brief, or a document with several videos
+        <textarea id="upBrief" rows="8" class="mono-ta" placeholder="VIDEO 1 — WHAT IS XR CREATOR HUB?
+Objective …  Estimated Length …
+SCRIPT
+0:00–0:07 — HOOK
+“Have you ever worked on an XR project…”
+VISUAL DIRECTION …   ON-SCREEN TEXT …"></textarea>
+        <span class="hint">The editor takes it from there: the <b>script</b> sets the cut, and the <b>visual direction</b>, <b>on-screen text</b>, service line and length guide the director, the design and the final check. With several videos pasted, each clip is matched to its video by what you say in it (or pick one below).</span>
+        <div id="upBriefFound" class="brief-found"></div></label>
+      <label class="full" id="upPromptWrap">Prompt: tell the AI how to edit (optional)
+        <textarea id="upNotes" rows="3" placeholder="e.g. 30 seconds, only the product demo, open with the price reveal, end on the call to action"></textarea></label>
+      <label class="full hidden" id="upScriptWrap">Script: each video above gets its own script box; the edit follows it line by line
+        <span class="hint">Write what you say in the footage (reworded is fine; the last take wins). Use <code>[B-ROLL 3s: …]</code> for a shot, <code>[TITLE: …]</code> for the hook title, <code>[STYLE: energetic]</code> for transitions.</span></label>
+    </div>
+    <div class="progress hidden" id="upProg"><div></div><span></span></div>
+    <div class="modal-actions">
+      <button class="ghost" id="upCancel">Cancel</button>
+      <button class="primary" id="upGo" disabled>Upload &amp; queue</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="adapter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

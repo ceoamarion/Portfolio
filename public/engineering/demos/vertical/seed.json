@@ -1,0 +1,399 @@
+{
+  "project": {
+    "id": "recorded-colors",
+    "name": "Recorded synthetic scene test",
+    "created": 1796658453,
+    "source": "source.mp4",
+    "meta": {
+      "width": 640,
+      "height": 360,
+      "fps": 24.0,
+      "duration": 6.0,
+      "vcodec": "h264",
+      "has_audio": false,
+      "acodec": null,
+      "rotation": 0
+    },
+    "settings": {
+      "target_seconds": 6,
+      "instructions": "",
+      "script": "",
+      "brief": "",
+      "brief_all": "",
+      "reference_url": "",
+      "reference_file": "",
+      "reference_notes": "",
+      "language": "",
+      "whisper_model": "large-v3-turbo",
+      "layout": "center",
+      "caption_style": "bold_pop",
+      "caption_words": 3,
+      "caption_position": 0.7,
+      "captions_enabled": false,
+      "title_enabled": false,
+      "transitions_enabled": true,
+      "transition_duration": 0.35,
+      "remove_silence": true,
+      "max_pause": 0.6,
+      "jumpcut_zoom": true,
+      "scene_threshold": 0.3,
+      "render_quality": "final",
+      "vision_model": "qwen2.5vl:7b",
+      "text_model": "qwen2.5:7b",
+      "ai_engine": "auto",
+      "gemini_model": "gemini-3.8-flash",
+      "gemini_image_model": "gemini-3.1-flash-image",
+      "polish_enabled": false,
+      "text_overlays": true,
+      "emphasis": true,
+      "broll_images": true,
+      "broll_max": 3,
+      "broll_style": "clean, modern, photorealistic tech aesthetic, soft studio lighting",
+      "end_card": true,
+      "end_card_text": "",
+      "motion_graphics": false,
+      "cinematic_finish": false,
+      "text_scale": 1.0,
+      "title_position": 0.16,
+      "title_mode": "intro",
+      "pinned_sticker": "",
+      "broll_layout": "card",
+      "enhance_voice": true,
+      "sfx": true,
+      "sfx_volume": 0.7,
+      "music_file": "",
+      "music_volume": 0.35,
+      "music_ducking": true,
+      "music_start": 0.0,
+      "music_under_endcard": true,
+      "director": true,
+      "qc_enabled": true,
+      "qc_rounds": 2,
+      "qc_audition": true,
+      "verbatim": true,
+      "qc_recut": true,
+      "support_files": [],
+      "studio_light": false,
+      "eye_contact": false,
+      "eye_contact_strength": 1.0,
+      "brand_color": "#7C5CFF",
+      "emphasis_color": "#22D3EE"
+    },
+    "stages": {
+      "ingest": {
+        "status": "done",
+        "progress": 1,
+        "message": "Recorded media/metadata loaded; full ingest not claimed",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "transcribe": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Not executed in this browser demo",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "scenes": {
+        "status": "done",
+        "progress": 1,
+        "message": "Recorded original scene stage: two cuts",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "annotate": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Not executed in this browser demo",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "plan": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Manual plan available; AI planning not executed",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "polish": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Not executed in this browser demo",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "reframe": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Not executed in this browser demo",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "render": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Recorded CPU crop available; full render not executed",
+        "started": null,
+        "finished": null,
+        "error": null
+      },
+      "qc": {
+        "status": "pending",
+        "progress": 0,
+        "message": "Not executed in this browser demo",
+        "started": null,
+        "finished": null,
+        "error": null
+      }
+    },
+    "running": false,
+    "queued": false,
+    "gemini_spend": {
+      "usd": 0,
+      "calls": 0,
+      "images": 0
+    },
+    "log": [
+      {
+        "t": 1796658453,
+        "level": "INFO",
+        "msg": "Original scenes.run_stage detected two cuts. Manual plan is a reviewer fixture; AI stages have not run."
+      }
+    ]
+  },
+  "analysis": {
+    "transcript": null,
+    "audio": null,
+    "tracks": null,
+    "review": null,
+    "polish": null,
+    "qc": null,
+    "reference": null,
+    "scenes": {
+      "scenes": [
+        {
+          "id": 0,
+          "start": 0.0,
+          "end": 2.0,
+          "shot": 0,
+          "hard_cut": false,
+          "keyframe": "keyframes/kf_0000.jpg",
+          "keyframe_t": 1.0
+        },
+        {
+          "id": 1,
+          "start": 2.0,
+          "end": 4.0,
+          "shot": 1,
+          "hard_cut": true,
+          "keyframe": "keyframes/kf_0001.jpg",
+          "keyframe_t": 3.0
+        },
+        {
+          "id": 2,
+          "start": 4.0,
+          "end": 6.0,
+          "shot": 2,
+          "hard_cut": true,
+          "keyframe": "keyframes/kf_0002.jpg",
+          "keyframe_t": 5.0
+        }
+      ]
+    },
+    "sounds": [],
+    "plan": {
+      "title": "Synthetic scene test",
+      "summary": "Manual plan from recorded scene boundaries. No AI analysis or speech transcription has run. Recorded crop does not change when you edit this plan.",
+      "source": "manual reviewer fixture",
+      "transition_style": "cut",
+      "segments": [
+        {
+          "id": 0,
+          "start": 0.0,
+          "end": 2.0,
+          "kind": "visual",
+          "units": [],
+          "label": "Synthetic scene 1",
+          "transition": {
+            "type": "cut",
+            "duration": 0
+          },
+          "zoom": 1,
+          "layout": "center",
+          "disabled": false,
+          "mute": true,
+          "camera": "none",
+          "camera_amount": 0,
+          "direction": ""
+        },
+        {
+          "id": 1,
+          "start": 2.0,
+          "end": 4.0,
+          "kind": "visual",
+          "units": [],
+          "label": "Synthetic scene 2",
+          "transition": {
+            "type": "cut",
+            "duration": 0
+          },
+          "zoom": 1,
+          "layout": "center",
+          "disabled": false,
+          "mute": true,
+          "camera": "none",
+          "camera_amount": 0,
+          "direction": ""
+        },
+        {
+          "id": 2,
+          "start": 4.0,
+          "end": 6.0,
+          "kind": "visual",
+          "units": [],
+          "label": "Synthetic scene 3",
+          "transition": {
+            "type": "cut",
+            "duration": 0
+          },
+          "zoom": 1,
+          "layout": "center",
+          "disabled": false,
+          "mute": true,
+          "camera": "none",
+          "camera_amount": 0,
+          "direction": ""
+        }
+      ],
+      "chapters": [],
+      "est_duration": 6
+    },
+    "render": {
+      "rendered": 1796658453,
+      "width": 270,
+      "height": 480,
+      "duration": 6,
+      "draft": true,
+      "disclosure": "Recorded CPU helper crop, not full render-stage output"
+    }
+  },
+  "defaults": {
+    "target_seconds": 45,
+    "instructions": "",
+    "script": "",
+    "brief": "",
+    "brief_all": "",
+    "reference_url": "",
+    "reference_file": "",
+    "reference_notes": "",
+    "language": "",
+    "whisper_model": "large-v3-turbo",
+    "layout": "track",
+    "caption_style": "bold_pop",
+    "caption_words": 3,
+    "caption_position": 0.7,
+    "captions_enabled": true,
+    "title_enabled": true,
+    "transitions_enabled": true,
+    "transition_duration": 0.35,
+    "remove_silence": true,
+    "max_pause": 0.6,
+    "jumpcut_zoom": true,
+    "scene_threshold": 0.3,
+    "render_quality": "final",
+    "vision_model": "qwen2.5vl:7b",
+    "text_model": "qwen2.5:7b",
+    "ai_engine": "auto",
+    "gemini_model": "gemini-3.8-flash",
+    "gemini_image_model": "gemini-3.1-flash-image",
+    "polish_enabled": true,
+    "text_overlays": true,
+    "emphasis": true,
+    "broll_images": true,
+    "broll_max": 3,
+    "broll_style": "clean, modern, photorealistic tech aesthetic, soft studio lighting",
+    "end_card": true,
+    "end_card_text": "",
+    "motion_graphics": true,
+    "cinematic_finish": true,
+    "text_scale": 1.0,
+    "title_position": 0.16,
+    "title_mode": "intro",
+    "pinned_sticker": "",
+    "broll_layout": "card",
+    "enhance_voice": true,
+    "sfx": true,
+    "sfx_volume": 0.7,
+    "music_file": "",
+    "music_volume": 0.35,
+    "music_ducking": true,
+    "music_start": 0.0,
+    "music_under_endcard": true,
+    "director": true,
+    "qc_enabled": true,
+    "qc_rounds": 2,
+    "qc_audition": true,
+    "verbatim": true,
+    "qc_recut": true,
+    "support_files": [],
+    "studio_light": true,
+    "eye_contact": true,
+    "eye_contact_strength": 1.0,
+    "brand_color": "#7C5CFF",
+    "emphasis_color": "#22D3EE"
+  },
+  "stages": [
+    [
+      "ingest",
+      "Ingest",
+      "Probe media, build preview proxy, filmstrip"
+    ],
+    [
+      "transcribe",
+      "Transcribe",
+      "Whisper speech-to-text with word timings + silence map"
+    ],
+    [
+      "scenes",
+      "Scene detect",
+      "Find shot boundaries and keyframes"
+    ],
+    [
+      "annotate",
+      "AI annotate",
+      "AI watches the footage: scenes, delivery, bad takes"
+    ],
+    [
+      "plan",
+      "AI edit plan",
+      "Picks the best takes, cuts & transitions"
+    ],
+    [
+      "polish",
+      "AI director",
+      "Directs every cut (camera moves, transitions, sound) + text, b-roll, end card"
+    ],
+    [
+      "reframe",
+      "Reframe 9:16",
+      "Face/subject tracking for the vertical crop"
+    ],
+    [
+      "render",
+      "Render",
+      "Cut, transition, caption & encode on GPU"
+    ],
+    [
+      "qc",
+      "AI final check",
+      "Watches the finished video, fixes problems, re-renders"
+    ]
+  ]
+}
