@@ -34,7 +34,7 @@ export default function Hero() {
                     </p>
 
                     <div className="flex flex-wrap items-center gap-6">
-                        <a href="#work" className="group px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all flex items-center gap-3 hover:shadow-[0_0_30px_rgba(37,99,235,0.4)] hover:-translate-y-1">
+                        <a href={`${import.meta.env.BASE_URL}engineering/`} className="group px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all flex items-center gap-3 hover:shadow-[0_0_30px_rgba(37,99,235,0.4)] hover:-translate-y-1">
                             Explore Engineering Work
                             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                         </a>
