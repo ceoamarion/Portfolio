@@ -1,0 +1,46 @@
+{
+  "note": "Original browser UI builds; private repositories remain private. Data/service adapters and limitations described in case studies.",
+  "applications": [
+    {
+      "application": "discipline",
+      "repository": "ceoamarion/Disciplinecoded",
+      "sourceCommit": "3bf5d168e2a8346fe68114d87be04f7a91ef9779",
+      "artifactHashes": {
+        "assets/index-CVstYtUq.js": "279739cfe832c2f0f0f2999c5f0bdc14a64bfb6ac367815bc55e383d3304dd51",
+        "assets/index-CyhZrgzf.css": "4ddc5986f1101808d4982b3b0b2d52f30032bb8fd903b597e01ef4d0cf8b3d74",
+        "favicon.ico": "e668408d03e0dabb11f9946d514d225b4d1f8ebaf861a4df0a1bdfb7137e348b",
+        "index.html": "eeb0273daffc5aa2c866de217dd85fb02120a4360cf7a37a8d971e3ae31ceb09",
+        "logo.png": "0e3c411bceec7c9b668decc9609539f76c408555e6638b34e70fa3ff9fb6f3bd"
+      }
+    },
+    {
+      "application": "emotiv",
+      "repository": "ceoamarion/WebAppEmotivDemo",
+      "sourceCommit": "6581d369c022dae98678d884c856bd05bb5a257b",
+      "artifactHashes": {
+        "demo.css": "8f5a511657288f3210431da32384f95c3f9dacd2f1013bd3d42162cabca88b6d",
+        "demo.js": "12c5c2dfc320d540ab5f3cf954a212233f9c65285640aeaaad31ab14b32e09a8",
+        "index.html": "cb8730bcf8b840297bd838163b93e31c1dbd758bb880b2587aa7ce3262a1102e"
+      }
+    },
+    {
+      "application": "vertical",
+      "repository": "ceoamarion/vertical-editor",
+      "sourceCommit": "250ee484c0d7fcde390e0104bb144f0b1e60639a",
+      "artifactHashes": {
+        "adapter.js": "d9586b91b8ea7789a6526c68173d26653f1afa4696e94f102d60f1bdc1fd7a39",
+        "app.js": "6daf19a4b8477032d56024e52ed113861efaf85e8d7fc58704e8c4027fb54319",
+        "evidence.json": "95f4426e2ed7d156e2c7c63a739a45b69150b9f4f127fdfe965ad04b79610260",
+        "index.html": "0d9cc702c7f6d6791ce28b2e8a1722b5254c6d759830e4548f61e3791b586ce6",
+        "media/keyframes/kf_0000.jpg": "ea6c09f2592a7cfe3b243812dcc3b51d2e7940b77dc66d0192c2d23ddaea092d",
+        "media/keyframes/kf_0001.jpg": "e0df5d18ebfcdb817967e0be1c0b80f708bc37fed59fd73bb29bfdc76eb6ce4a",
+        "media/keyframes/kf_0002.jpg": "615e077a2734cf20236ec582e07c9e9851fda5fefa387d76eb529caf60d52824",
+        "media/source.mp4": "cdd850a8c31b4f2f9b3249bbbc28d6d2bc04235f668c8b8cd2e7c53992101b33",
+        "media/vertical.mp4": "f3dcbd6658625d1e277c77b44948cb35c3bf455aed4fbf1875119e901f520928",
+        "reviewer.css": "c706fa9ea0a44acc12df86ee51338fbd1126ea323500de69e7df370e760f6b22",
+        "seed.json": "a5735d214f2e71e1762842e74622228490f533394bbc78c9755e826b7dbb3b66",
+        "style.css": "bb6c74dc0280e4fac609fb2404f70900e6ee8408d46b9041e2376b1134af9789"
+      }
+    }
+  ]
+}
